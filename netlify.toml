@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  VITE_API_URL = "https://investigacion2josh.netlify.app"
+
+# Proxy API calls to the backend (avoids mixed-content blocking on HTTPS → HTTP)
+[[redirects]]
+  from = "/login"
+  to = "http://investigacion2.runasp.net/login"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "http://investigacion2.runasp.net/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback — must be last
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

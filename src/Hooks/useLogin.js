@@ -1,14 +1,21 @@
 
-export  function useLogin() {
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { login } from '../Services/AuthService'
 
+export function useLogin() {
+  const queryClient = useQueryClient()
 
-    const login = (email, password) => {
-        // Fake login check
-        if (email === "admin" && password === "1234") {        
-            return true;
-        }
-            return false;
-    };
+  return useMutation({
+    mutationFn: async ({ email, password }) => {
+      return await login({ email, password })
+    },
 
-    return { login  };
+    onSuccess: (token) => {
+      queryClient.setQueryData(['authToken'], token)
+    },
+
+    onError: (err) => {
+      console.error('Login failed:', err)
+    },
+  })
 }
